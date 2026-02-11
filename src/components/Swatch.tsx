@@ -22,11 +22,11 @@ export function Swatch({ shade, hex }: SwatchProps) {
   return (
     <button
       onClick={handleCopy}
-      className={`group relative flex flex-col items-center justify-center rounded-lg p-3 min-w-[72px] h-20 cursor-pointer`}
+      className={`group relative flex flex-col items-center justify-center rounded-lg p-3 min-w-[72px] h-20 cursor-pointer shadow-sm shadow-black/10 hover:shadow-md hover:shadow-black/15 dark:shadow-white/10 dark:hover:shadow-white/15 transition-shadow`}
       style={{
         backgroundColor: hex,
         transition: 'background-color 150ms ease',
-        border: '2px solid rgba(128, 128, 128, 0.15)',
+        border: '1px solid rgba(128, 128, 128, 0.15)',
       }}
       title={`Copy ${hex}`}
     >
