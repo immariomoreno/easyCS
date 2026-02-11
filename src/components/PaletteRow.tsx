@@ -15,7 +15,7 @@ export function PaletteRow({ name, label, shades }: PaletteRowProps) {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-gray-700 mb-2 capitalize">
+      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2 capitalize">
         {label}
       </h3>
       <div className="flex gap-1.5 flex-wrap">

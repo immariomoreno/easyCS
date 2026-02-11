@@ -22,8 +22,12 @@ export function Swatch({ shade, hex }: SwatchProps) {
   return (
     <button
       onClick={handleCopy}
-      className={`group relative flex flex-col items-center justify-center rounded-lg p-3 min-w-[72px] h-20 cursor-pointer border-0`}
-      style={{ backgroundColor: hex, transition: 'background-color 150ms ease' }}
+      className={`group relative flex flex-col items-center justify-center rounded-lg p-3 min-w-[72px] h-20 cursor-pointer`}
+      style={{
+        backgroundColor: hex,
+        transition: 'background-color 150ms ease',
+        border: '2px solid rgba(128, 128, 128, 0.15)',
+      }}
       title={`Copy ${hex}`}
     >
       <span className={`text-xs font-semibold ${textColor} opacity-80`}>

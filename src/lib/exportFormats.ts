@@ -39,3 +39,82 @@ export function generateTailwindExport(palette: ColorPalette): string {
 
   return JSON.stringify({ colors: colorObj }, null, 2);
 }
+
+function hexToArgbInt(hex: string): string {
+  const raw = hex.replace('#', '');
+  return `0xFF${raw.toUpperCase()}`;
+}
+
+function capitalize(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+export function generateSwiftUIExport(palette: ColorPalette): string {
+  const lines: string[] = [
+    'import SwiftUI',
+    '',
+    'extension Color {',
+  ];
+
+  for (const name of PALETTE_ORDER) {
+    const shades = palette[name];
+    const sortedShades = Object.entries(shades)
+      .map(([s, hex]) => [Number(s), hex] as const)
+      .sort(([a], [b]) => a - b);
+
+    lines.push('');
+    for (const [shade, hex] of sortedShades) {
+      const r = parseInt(hex.slice(1, 3), 16) / 255;
+      const g = parseInt(hex.slice(3, 5), 16) / 255;
+      const b = parseInt(hex.slice(5, 7), 16) / 255;
+      lines.push(`    static let ${name}${shade} = Color(red: ${r.toFixed(3)}, green: ${g.toFixed(3)}, blue: ${b.toFixed(3)})`);
+    }
+  }
+
+  lines.push('}');
+  return lines.join('\n');
+}
+
+export function generateFlutterExport(palette: ColorPalette): string {
+  const lines: string[] = [
+    "import 'package:flutter/material.dart';",
+    '',
+    'class AppColors {',
+  ];
+
+  for (const name of PALETTE_ORDER) {
+    const shades = palette[name];
+    const sortedShades = Object.entries(shades)
+      .map(([s, hex]) => [Number(s), hex] as const)
+      .sort(([a], [b]) => a - b);
+
+    lines.push('');
+    for (const [shade, hex] of sortedShades) {
+      lines.push(`  static const Color ${name}${shade} = Color(${hexToArgbInt(hex)});`);
+    }
+  }
+
+  lines.push('}');
+  return lines.join('\n');
+}
+
+export function generateComposeExport(palette: ColorPalette): string {
+  const lines: string[] = [
+    'import androidx.compose.ui.graphics.Color',
+    '',
+  ];
+
+  for (const name of PALETTE_ORDER) {
+    const shades = palette[name];
+    const sortedShades = Object.entries(shades)
+      .map(([s, hex]) => [Number(s), hex] as const)
+      .sort(([a], [b]) => a - b);
+
+    lines.push('');
+    for (const [shade, hex] of sortedShades) {
+      lines.push(`val ${capitalize(name)}${shade} = Color(${hexToArgbInt(hex)})`);
+    }
+  }
+
+  return lines.join('\n');
+}

@@ -16,7 +16,7 @@ export function UsageGuide({ paletteName, shades }: UsageGuideProps) {
     <div className="mt-2">
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-700 transition-colors cursor-pointer bg-transparent border-0 p-0"
+        className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors cursor-pointer bg-transparent border-0 p-0"
       >
         {open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
         Usage guide
@@ -29,8 +29,8 @@ export function UsageGuide({ paletteName, shades }: UsageGuideProps) {
                 className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: shades[shade] ?? '#ccc' }}
               />
-              <span className="font-mono text-gray-500 w-6">{shade}</span>
-              <span className="text-gray-600">{usage}</span>
+              <span className="font-mono text-gray-500 dark:text-gray-400 w-6">{shade}</span>
+              <span className="text-gray-600 dark:text-gray-300">{usage}</span>
             </div>
           ))}
         </div>
